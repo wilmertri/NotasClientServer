@@ -1,0 +1,25 @@
+# Directorio de compilación — se genera dentro del contenedor
+target/
+
+# Archivos de IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Git
+.git/
+.gitignore
+
+# Docker (no incluir el propio Dockerfile en el contexto es innecesario,
+# pero sí excluir archivos que no aportan al build)
+docker-compose.yml
+.dockerignore
+
+# Documentación
+README.md
+CLAUDE.md
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

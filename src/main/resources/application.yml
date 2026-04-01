@@ -1,0 +1,45 @@
+# CLIENT-SERVER: Configuración del SERVIDOR.
+# El servidor corre en puerto 8080. El cliente web se sirve desde /static/.
+
+spring:
+  application:
+    name: notas-client-server
+
+  # Base de datos H2 en memoria (simplifica el ejercicio)
+  datasource:
+    url: jdbc:h2:mem:notasdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    # CLIENT-SERVER: create genera el esquema al arrancar, data.sql carga los datos de ejemplo
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    defer-datasource-initialization: true
+
+  sql:
+    init:
+      mode: always
+
+  # Consola H2: permite a los estudiantes ver la BD directamente
+  # Acceso: http://localhost:8080/h2-console
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8080
+
+# Swagger UI: documenta el contrato de la API (el "conector" del estilo Client-Server)
+# Acceso: http://localhost:8080/swagger-ui.html
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /api-docs

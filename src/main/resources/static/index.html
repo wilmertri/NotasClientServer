@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Notas — Estilo Client-Server</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<!-- CLIENTE: Encabezado de navegación común a todas las páginas -->
+<header>
+    <h1>Sistema de Notas Universitarias</h1>
+    <nav>
+        <a href="/index.html" class="activo">Inicio</a>
+        <a href="/consulta-notas.html">Consultar Notas</a>
+        <a href="/registrar-nota.html">Registrar Nota</a>
+        <a href="/swagger-ui.html" target="_blank">API (Swagger)</a>
+        <a href="/h2-console" target="_blank">Base de Datos</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- Bienvenida -->
+    <div class="card bienvenida">
+        <h2>Estilo Arquitectónico: Client-Server</h2>
+        <p>
+            Este proyecto demuestra la separación entre <strong>cliente</strong> y <strong>servidor</strong>.
+            El servidor expone una API REST y el cliente la consume via <code>fetch()</code>.
+        </p>
+
+        <!-- Opciones principales -->
+        <div class="tarjetas-opciones">
+            <a href="/consulta-notas.html" class="tarjeta-opcion">
+                <span class="icono">📋</span>
+                <h3>Consultar Notas</h3>
+                <p>Ver las notas de un estudiante y calcular el promedio ponderado</p>
+            </a>
+            <a href="/registrar-nota.html" class="tarjeta-opcion">
+                <span class="icono">✏️</span>
+                <h3>Registrar Nota</h3>
+                <p>Agregar una nueva calificación para un estudiante</p>
+            </a>
+            <a href="/swagger-ui.html" target="_blank" class="tarjeta-opcion">
+                <span class="icono">📡</span>
+                <h3>API / Swagger</h3>
+                <p>Ver y probar el contrato completo de la API REST</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- Diagrama de arquitectura -->
+    <div class="card">
+        <h2>Diagrama de Componentes y Conectores</h2>
+        <div class="diagrama-cs">  ┌─────────────────────────────────────────────────────────────────┐
+  │                    ESTILO CLIENT-SERVER                         │
+  │                                                                 │
+  │  ┌──────────────┐         HTTP/JSON          ┌───────────────┐ │
+  │  │              │  ──────────────────────►   │               │ │
+  │  │   CLIENTE    │    GET /api/notas           │   SERVIDOR    │ │
+  │  │  (Frontend)  │    POST /api/notas          │   (Backend)   │ │
+  │  │              │  ◄──────────────────────    │               │ │
+  │  │  HTML/CSS/JS │    200 OK + JSON            │  Spring Boot  │ │
+  │  │  fetch() API │    400 Bad Request          │  + H2 (BD)    │ │
+  │  │              │    404 Not Found            │               │ │
+  │  └──────────────┘                             └───────┬───────┘ │
+  │                                                       │         │
+  │     Componente 1           Conector             Componente 2    │
+  │     (Requestor)          (HTTP/REST)            (Provider)      │
+  │                                                       │         │
+  │                                               ┌───────▼───────┐ │
+  │                                               │  Base de Datos │ │
+  │                                               │  (H2 en mem.) │ │
+  │                                               └───────────────┘ │
+  └─────────────────────────────────────────────────────────────────┘</div>
+    </div>
+
+    <!-- Tabla de características -->
+    <div class="card">
+        <h2>Características del Estilo Implementadas</h2>
+        <table>
+            <tr>
+                <th>Característica</th>
+                <th>Implementación en este proyecto</th>
+            </tr>
+            <tr>
+                <td><strong>Separación de concerns</strong></td>
+                <td>El servidor no genera HTML; el cliente no accede a la BD</td>
+            </tr>
+            <tr>
+                <td><strong>Contrato explícito</strong></td>
+                <td>API REST documentada con OpenAPI/Swagger en <a href="/swagger-ui.html" target="_blank">/swagger-ui.html</a></td>
+            </tr>
+            <tr>
+                <td><strong>Independencia de despliegue</strong></td>
+                <td>El cliente (static/) y el servidor (server/) podrían correr en máquinas diferentes</td>
+            </tr>
+            <tr>
+                <td><strong>CORS configurado</strong></td>
+                <td>El servidor permite peticiones desde cualquier origen (<code>CorsConfig.java</code>)</td>
+            </tr>
+            <tr>
+                <td><strong>Conector centralizado</strong></td>
+                <td><code>api-client.js</code> encapsula todas las llamadas HTTP del cliente</td>
+            </tr>
+            <tr>
+                <td><strong>Errores en JSON</strong></td>
+                <td>El servidor siempre responde con JSON, incluso en errores (<code>GlobalExceptionHandler</code>)</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+services:
+  # ───────────────────────────────────────────────────────────────────────────
+  # SERVIDOR: Spring Boot + H2 en memoria
+  #
+  # CLIENT-SERVER: este contenedor es el "Provider" del estilo.
+  # Expone la API REST en el puerto 8080 y sirve el cliente web desde /static/.
+  #
+  # Nota: la BD H2 vive dentro del proceso Java (en memoria), por lo que no
+  # necesita un contenedor de base de datos separado. En un escenario real con
+  # MySQL/PostgreSQL se agregaría un segundo servicio aquí.
+  # ───────────────────────────────────────────────────────────────────────────
+  servidor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: notas-servidor
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

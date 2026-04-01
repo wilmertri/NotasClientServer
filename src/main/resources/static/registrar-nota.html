@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Nota — Client-Server</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<!-- CLIENTE: Encabezado de navegación -->
+<header>
+    <h1>Sistema de Notas Universitarias</h1>
+    <nav>
+        <a href="/index.html">Inicio</a>
+        <a href="/consulta-notas.html">Consultar Notas</a>
+        <a href="/registrar-nota.html" class="activo">Registrar Nota</a>
+        <a href="/swagger-ui.html" target="_blank">API (Swagger)</a>
+        <a href="/h2-console" target="_blank">Base de Datos</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Registrar Nueva Nota</h2>
+
+        <!--
+            CLIENTE - Formulario de registro.
+
+            CLIENT-SERVER (separación de validaciones):
+            - Validación de FORMATO: El cliente valida que los campos no estén vacíos
+              y que el valor sea un número. Esto lo hace registrar-nota.js ANTES de
+              llamar al servidor (evita peticiones innecesarias).
+            - Validación de NEGOCIO: El servidor valida que la nota esté en rango 0-5,
+              que no exista un duplicado, que el estudiante y la materia existan.
+              El cliente muestra el mensaje de error que devuelve el servidor.
+        -->
+
+        <div class="form-group">
+            <label for="estudiante-select">Estudiante *</label>
+            <select id="estudiante-select">
+                <option value="">— Cargando del servidor... —</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="materia-select">Materia *</label>
+            <!--
+                CLIENT-SERVER: Las opciones incluirán los pesos de cada corte
+                (ej: "Arquitectura C1:30% C2:30% C3:40%") que el servidor devuelve
+                en el JSON de GET /api/materias. El cliente los muestra para
+                contextualizar al usuario cuánto vale cada corte.
+            -->
+            <select id="materia-select">
+                <option value="">— Cargando del servidor... —</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="input-corte">Corte *</label>
+            <select id="input-corte">
+                <option value="">— Selecciona el corte —</option>
+                <option value="1">Corte 1</option>
+                <option value="2">Corte 2</option>
+                <option value="3">Corte 3</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="input-valor">Valor de la Nota * (0.0 — 5.0)</label>
+            <!--
+                CLIENTE: El step="0.1" ayuda en móviles pero el cliente no
+                restringe el valor — lo valida el servidor.
+            -->
+            <input
+                type="number"
+                id="input-valor"
+                min="0"
+                max="5"
+                step="0.1"
+                placeholder="Ej: 4.2"
+            />
+        </div>
+
+        <div class="acciones">
+            <!--
+                CLIENTE: Al hacer clic, registrar-nota.js:
+                1. Valida campos vacíos (validación de formato en el cliente)
+                2. Llama a ApiClient.registrarNota() que hace POST /api/notas
+                3. El servidor valida las reglas de negocio y responde con 201 o error
+                4. El cliente muestra el resultado
+            -->
+            <button id="btn-registrar" class="btn btn-exito">
+                Registrar Nota
+            </button>
+            <button id="btn-limpiar" class="btn btn-secundario">
+                Limpiar
+            </button>
+        </div>
+
+        <!-- Mensajes de retroalimentación -->
+        <div id="mensaje-error" class="mensaje-error" style="display:none;"></div>
+        <div id="mensaje-exito" class="mensaje-exito" style="display:none;"></div>
+        <div id="mensaje-info"  class="mensaje-info"  style="display:none;"></div>
+    </div>
+
+    <!-- Ayuda contextual -->
+    <div class="card">
+        <h2>Dónde se valida cada regla</h2>
+        <table>
+            <tr>
+                <th>Regla</th>
+                <th>Dónde se valida</th>
+                <th>Por qué</th>
+            </tr>
+            <tr>
+                <td>Campo obligatorio vacío</td>
+                <td><strong>Cliente</strong> (JS)</td>
+                <td>Evita una petición HTTP innecesaria al servidor</td>
+            </tr>
+            <tr>
+                <td>Nota entre 0.0 y 5.0</td>
+                <td><strong>Servidor</strong> (Bean Validation)</td>
+                <td>Cualquier cliente (web, móvil, Postman) debe respetar esta regla</td>
+            </tr>
+            <tr>
+                <td>No duplicar nota del mismo corte</td>
+                <td><strong>Servidor</strong> (NotaService)</td>
+                <td>Lógica de negocio — el servidor es la única fuente de verdad</td>
+            </tr>
+            <tr>
+                <td>Estudiante y materia existen</td>
+                <td><strong>Servidor</strong> (Service)</td>
+                <td>El servidor verifica la integridad de los datos</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<!--
+    CLIENTE - Scripts.
+    CLIENT-SERVER: api-client.js PRIMERO (define ApiClient).
+    registrar-nota.js SEGUNDO (usa ApiClient para comunicarse con el servidor).
+    NUNCA hace fetch() directamente en registrar-nota.js.
+-->
+<script src="/js/api-client.js"></script>
+<script src="/js/registrar-nota.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,382 @@
+/*
+ * CLIENTE - Estilos del cliente web.
+ *
+ * CLIENT-SERVER: Este archivo forma parte del CLIENTE (componente Requestor).
+ * El servidor no conoce estos estilos ni depende de ellos.
+ * Podrían cambiar completamente sin tocar una sola línea del servidor.
+ *
+ * El objetivo es un estilo sencillo y legible — no lucir bonito,
+ * sino hacer visible la arquitectura Client-Server.
+ */
+
+/* ===== Reset y base ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* ===== Layout principal ===== */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+/* ===== Encabezado ===== */
+header {
+    background-color: #1a3a5c;
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+header nav a {
+    color: #a8d0f0;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+header nav a:hover {
+    color: white;
+}
+
+header nav a.activo {
+    color: white;
+    font-weight: 600;
+    border-bottom: 2px solid #5aabff;
+}
+
+/* ===== Tarjeta / Panel ===== */
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: #1a3a5c;
+    font-size: 1.15rem;
+    border-bottom: 2px solid #e0eaf4;
+    padding-bottom: 10px;
+}
+
+/* ===== Formularios ===== */
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+select, input[type="number"], input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #c0cfe0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #fafcff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: auto;
+}
+
+select:focus, input:focus {
+    outline: none;
+    border-color: #3a7bd5;
+    box-shadow: 0 0 0 3px rgba(58, 123, 213, 0.15);
+}
+
+/* ===== Botones ===== */
+.btn {
+    display: inline-block;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    text-decoration: none;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primario {
+    background-color: #1a3a5c;
+    color: white;
+}
+
+.btn-primario:hover {
+    background-color: #24527a;
+}
+
+.btn-secundario {
+    background-color: #e0eaf4;
+    color: #1a3a5c;
+}
+
+.btn-secundario:hover {
+    background-color: #c8daf0;
+}
+
+.btn-exito {
+    background-color: #1a7a4a;
+    color: white;
+}
+
+.btn-exito:hover {
+    background-color: #22a060;
+}
+
+.acciones {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+/* ===== Tabla de notas ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 0.92rem;
+}
+
+th {
+    background-color: #1a3a5c;
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e0eaf4;
+    color: #444;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: #f5f9ff;
+}
+
+/* ===== Indicador de promedio ===== */
+.promedio-resultado {
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 1rem;
+}
+
+.promedio-aprobado {
+    background-color: #e8f8ee;
+    border-left: 5px solid #1a7a4a;
+    color: #1a5230;
+}
+
+.promedio-reprobado {
+    background-color: #fde8e8;
+    border-left: 5px solid #c0392b;
+    color: #7a1a1a;
+}
+
+.promedio-valor {
+    font-size: 2rem;
+    font-weight: 700;
+    display: block;
+    margin: 6px 0 4px;
+}
+
+.promedio-estado {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* ===== Mensajes de estado ===== */
+.mensaje-error {
+    background-color: #fde8e8;
+    border: 1px solid #e8a0a0;
+    color: #922;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 0.9rem;
+}
+
+.mensaje-exito {
+    background-color: #e8f8ee;
+    border: 1px solid #80c8a0;
+    color: #1a5230;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 0.9rem;
+}
+
+.mensaje-info {
+    background-color: #e8f0fb;
+    border: 1px solid #90b4e0;
+    color: #1a3a5c;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 0.9rem;
+}
+
+/* ===== Badge de estado ===== */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-aprobado {
+    background-color: #d4f0e0;
+    color: #1a5230;
+}
+
+.badge-reprobado {
+    background-color: #fde8e8;
+    color: #922;
+}
+
+/* ===== Spinner de carga ===== */
+.cargando {
+    color: #3a7bd5;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* ===== Index / Bienvenida ===== */
+.bienvenida {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.bienvenida h2 {
+    color: #1a3a5c;
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+    border: none;
+}
+
+.bienvenida p {
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto 32px;
+}
+
+.tarjetas-opciones {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.tarjeta-opcion {
+    background: white;
+    border-radius: 10px;
+    padding: 28px 32px;
+    width: 240px;
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid transparent;
+}
+
+.tarjeta-opcion:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    border-color: #3a7bd5;
+}
+
+.tarjeta-opcion .icono {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.tarjeta-opcion h3 {
+    margin: 0 0 8px;
+    color: #1a3a5c;
+    font-size: 1rem;
+}
+
+.tarjeta-opcion p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #777;
+}
+
+/* ===== Diagrama arquitectura (página index) ===== */
+.diagrama-cs {
+    background: #1e2a3a;
+    color: #a8d0f0;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-family: monospace;
+    font-size: 0.82rem;
+    white-space: pre;
+    overflow-x: auto;
+    margin: 20px 0;
+    line-height: 1.5;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 600px) {
+    .tarjetas-opciones {
+        flex-direction: column;
+        align-items: center;
+    }
+    .tarjeta-opcion {
+        width: 100%;
+        max-width: 300px;
+    }
+    .acciones {
+        flex-direction: column;
+    }
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}

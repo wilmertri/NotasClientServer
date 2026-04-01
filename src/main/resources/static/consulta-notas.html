@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Notas — Client-Server</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<!-- CLIENTE: Encabezado de navegación -->
+<header>
+    <h1>Sistema de Notas Universitarias</h1>
+    <nav>
+        <a href="/index.html">Inicio</a>
+        <a href="/consulta-notas.html" class="activo">Consultar Notas</a>
+        <a href="/registrar-nota.html">Registrar Nota</a>
+        <a href="/swagger-ui.html" target="_blank">API (Swagger)</a>
+        <a href="/h2-console" target="_blank">Base de Datos</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- Panel de filtros -->
+    <div class="card">
+        <h2>Consultar Notas de un Estudiante</h2>
+
+        <!--
+            CLIENTE - Controles de selección.
+            CLIENT-SERVER: Las opciones se cargan dinámicamente desde el servidor
+            via GET /api/estudiantes y GET /api/materias al cargar la página.
+            El servidor devuelve JSON; el JS construye las opciones del <select>.
+        -->
+
+        <div class="form-group">
+            <label for="estudiante-select">Estudiante</label>
+            <select id="estudiante-select">
+                <option value="">— Cargando estudiantes del servidor... —</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="materia-select">Materia (para calcular promedio)</label>
+            <select id="materia-select">
+                <option value="">— Cargando materias del servidor... —</option>
+            </select>
+        </div>
+
+        <div class="acciones">
+            <!--
+                CLIENTE: Al hacer clic, consulta-notas.js llama a ApiClient.consultarNotas()
+                que hace GET /api/notas?estudianteId={id} al servidor.
+            -->
+            <button id="btn-consultar" class="btn btn-primario">
+                Ver Notas
+            </button>
+
+            <!--
+                CLIENTE: Al hacer clic, consulta-notas.js llama a ApiClient.calcularPromedio()
+                que hace GET /api/notas/promedio?estudianteId={id}&materiaId={id} al servidor.
+                CLIENT-SERVER: El SERVIDOR calcula el promedio; el cliente solo muestra el resultado.
+            -->
+            <button id="btn-promedio" class="btn btn-secundario">
+                Calcular Promedio
+            </button>
+        </div>
+    </div>
+
+    <!-- Mensajes de estado -->
+    <div id="mensaje-error" class="mensaje-error" style="display:none;"></div>
+    <div id="mensaje-info"  class="mensaje-info"  style="display:none;"></div>
+
+    <!-- Tabla de notas (se muestra al consultar) -->
+    <div id="seccion-tabla" class="card" style="display:none;">
+        <h2>Notas Registradas</h2>
+        <!--
+            CLIENTE: Esta tabla se rellena dinámicamente con el JSON
+            que devuelve el servidor. No hay datos hardcodeados aquí.
+        -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Materia</th>
+                    <th>Corte</th>
+                    <th>Nota</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-notas-body">
+                <!-- Filas generadas por consulta-notas.js -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Resultado del promedio (se muestra al calcular promedio) -->
+    <div id="seccion-promedio" class="card" style="display:none;">
+        <h2>Promedio Ponderado</h2>
+        <!--
+            CLIENT-SERVER: El promedio que se muestra aquí fue CALCULADO por el servidor
+            (NotaService.calcularPromedio) usando los pesos de cada corte.
+            El cliente NO calcula esto — solo renderiza lo que el servidor devuelve.
+        -->
+        <div id="promedio-contenido">
+            <!-- Contenido generado por consulta-notas.js -->
+        </div>
+    </div>
+
+</div>
+
+<!--
+    CLIENTE - Scripts JavaScript.
+    CLIENT-SERVER: IMPORTANTE — api-client.js se carga ANTES que consulta-notas.js.
+    consulta-notas.js usa el objeto ApiClient definido en api-client.js.
+    Nunca hace fetch() directamente.
+-->
+<script src="/js/api-client.js"></script>
+<script src="/js/consulta-notas.js"></script>
+
+</body>
+</html>
